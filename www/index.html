@@ -146,7 +146,7 @@ if(b.hp<=0&&!b.dead){b.dead=1;for(let k=0;k<7;k++)setTimeout(()=>{if(mode==='pla
 function clear(){const last=SI>=SEC.length-1;if(sc>hi){hi=sc;sw('nv_hi',hi)}if(SI+1>unl){unl=Math.min(SEC.length-1,SI+1);sw('nv_unl',unl)}if(last)return over(true);snd(660,.3,'triangle',.1,1.5);SI++;TA=tint(SEC[SI].hue);P.hp=Math.min(100,P.hp+30);P.wl=Math.min(5,P.wl+1);P.msl=Math.min(6,P.msl+2);wi=0;waveOn=false;E=[];HZ=[];boss=null;nxT=2.4;P.inv=2;$b(SEC[SI].n,'SECTOR CLEAR // ADVANCING',SEC[SI].ac)}
 function over(win){mode='end';document.body.classList.remove('play');if(sc>hi){hi=sc;sw('nv_hi',hi)}const rk=!win?3:sc>150000?0:sc>90000?1:sc>45000?2:3;
 $('eh').textContent=win?'ODYSSEY COMPLETE':'SYSTEM CRITICAL';$('eh').style.color=win?'#00ff88':'#ff0055';$('es').innerHTML='SECTOR '+(SI+1)+'<br>SCORE '+sc+'<br>HIGH SCORE '+hi+'<br>HOSTILES DESTROYED '+kills;
-$('eb').textContent=win?'PLAY AGAIN':'RESTART SECTOR';$('eb').dataset.si=win?0:SI;$('ec').style.display=win?'none':'inline-block';$('ec').textContent=ADS.has()?'WATCH AD = EXTRA LIFE':'CONTINUE';const rc=$('rk').getContext('2d');rc.clearRect(0,0,90,90);if(win&&ready){const r=MAP.rank[rk];rc.drawImage(IM,r[0],r[1],r[2],r[3],0,0,90,90*r[3]/r[2])}$('rk').style.display=win?'block':'none';setTimeout(()=>{if(mode==='end')$('end').classList.add('on')},win?400:1100)}
+$('eb').textContent=win?'PLAY AGAIN':'RESTART SECTOR';$('eb').dataset.si=win?0:SI;$('ec').style.display=win?'none':'inline-block';$('ec').textContent=ADS.has()?'WATCH AD = EXTRA LIFE':'CONTINUE';if(!win&&ADS.HOOKS.prefetch)ADS.HOOKS.prefetch();const rc=$('rk').getContext('2d');rc.clearRect(0,0,90,90);if(win&&ready){const r=MAP.rank[rk];rc.drawImage(IM,r[0],r[1],r[2],r[3],0,0,90,90*r[3]/r[2])}$('rk').style.display=win?'block':'none';setTimeout(()=>{if(mode==='end')$('end').classList.add('on')},win?400:1100)}
 const keys={};
 function enemyAI(e,dt){e.t+=dt;e.fl-=dt;if(e.st===0){e.y+=Math.min(210*dt,e.ty-e.y);if(e.ty-e.y<3)e.st=1}
 else if(e.st===1){e.x=e.bx+Math.sin(e.t*1.1+e.ph)*e.amp;e.y=e.ty+Math.sin(e.t*.9+e.ph)*8;e.cd-=dt;
@@ -232,13 +232,14 @@ const ADS_CFG={testing:true,rewardId:'ca-app-pub-3940256099942544/5224354917'};
 (function(){
  const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
  let A;try{A=(C.Plugins&&C.Plugins.AdMob)||C.registerPlugin('AdMob')}catch(e){return}
- let ready=false,got=false,onOk=null,onNo=null;
- const prep=()=>{ready=false;A.prepareRewardVideoAd({adId:ADS_CFG.rewardId,isTesting:ADS_CFG.testing}).then(()=>{ready=true}).catch(()=>{setTimeout(prep,20000)})};
- const end=ok=>{const a=onOk,b=onNo;onOk=onNo=null;got=false;prep();if(ok){a&&a()}else{b&&b()}};
+ let ready=false,loading=false,got=false,onOk=null,onNo=null;
+ const prep=()=>{if(ready||loading)return;loading=true;A.prepareRewardVideoAd({adId:ADS_CFG.rewardId,isTesting:ADS_CFG.testing}).then(()=>{loading=false;ready=true;ADS.HOOKS.onReady&&ADS.HOOKS.onReady()}).catch(()=>{loading=false})};
+ const end=ok=>{const a=onOk,b=onNo;onOk=onNo=null;got=false;ready=false;setTimeout(()=>{try{AC&&AC.resume()}catch(e){}},300);if(ok){a&&a()}else{b&&b()}};
  A.addListener('onRewardedVideoAdReward',()=>{got=true});
  A.addListener('onRewardedVideoAdDismissed',()=>end(got));
  A.addListener('onRewardedVideoAdFailedToShow',()=>end(false));
- ADS.HOOKS.ready=()=>ready;
+ ADS.HOOKS.ready=()=>ready;ADS.HOOKS.prefetch=prep;
+ ADS.HOOKS.onReady=()=>{if(mode==='end'&&$('ec').style.display!=='none')$('ec').textContent='WATCH AD = EXTRA LIFE'};
  ADS.HOOKS.show=(ok,no)=>{onOk=ok;onNo=no;A.showRewardVideoAd().catch(()=>end(false))};
  A.initialize({initializeForTesting:ADS_CFG.testing}).then(prep).catch(()=>{});
 })();
