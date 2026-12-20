@@ -1,0 +1,11 @@
+{
+  "name": "neon-vanguard",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "5.7.8",
+    "@capacitor/cli": "5.7.8",
+    "@capacitor/core": "5.7.8",
+    "@capacitor-community/admob": "5.3.1"
+  }
+}
