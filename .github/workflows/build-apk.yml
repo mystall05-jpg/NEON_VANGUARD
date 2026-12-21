@@ -28,6 +28,8 @@ jobs:
       - run: npx cap sync android
       - name: App icon
         run: cp -r android-res/. android/app/src/main/res/
+      - name: Fixed signing key
+        run: mkdir -p ~/.android && cp keystore/debug.keystore ~/.android/debug.keystore
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
