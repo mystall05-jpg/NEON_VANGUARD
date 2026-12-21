@@ -124,7 +124,7 @@ function spread(x,y,n,sp,wd,dmg,k,f,dw){const a=aimA(x,y);for(let i=0;i<n;i++)eb
 function fxA(k,x,y,s,fps,add){FX.push({k:k,x:x,y:y,s:s,t:0,fps:fps||22,add:add!==false})}
 function boom(x,y,s,big){fxA(big?'ex_l':'ex_m',x,y,s,big?18:24);nz(big?.7:.35,big?.38:.22,big?3200:2400,110,'lowpass');nz(big?.25:.12,.07,9000,2500,'highpass');snd(big?95:140,big?.6:.3,'sine',big?.32:.2,.25)}
 function addScore(n){sc+=Math.round(n*pm*(1+Math.min(4,Math.floor(combo/6))))}
-function hurt(n){if(P.inv>0||mode!=='play')return;P.hp-=n;P.inv=1.1;shake=Math.max(shake,12);flash=1;snd(160,.35,'sawtooth',.12,.3);nz(.3,.25,1800,150,'lowpass');combo=0;if(P.hp<=0){P.hp=0;fxA('ex_l',P.x,P.y,120,16);over(false)}}
+function hurt(n){if(P.inv>0||mode!=='play')return;P.hp-=n*1.6;P.inv=.7;shake=Math.max(shake,12);flash=1;snd(160,.35,'sawtooth',.12,.3);nz(.3,.25,1800,150,'lowpass');combo=0;if(P.hp<=0){P.hp=0;fxA('ex_l',P.x,P.y,120,16);over(false)}}
 function drop(x,y,force){if(!force&&R()>.13)return;const r=R(),k=force||(r<.3?'hp':r<.45?'od':r<.62?'msl':r<.72?'wp':r<.85?'x2':r<.93?'x4':r<.97?'x8':'rel');PU.push({k:k,x:x,y:y,t:0})}
 function dmgE(e,d){if(e.sh>0){e.sh-=d;e.fl=.1;snd(900,.08,'sine',.05,.7);if(e.sh<=0){d=-e.sh;e.sh=0;fxA('fx_shit',e.x,e.y,90,16);snd(180,.4,'square',.1,.3);if(d<=0)return}else return}
 e.hp-=d;e.fl=.08;hitS(e.k==='b');if(e.k==='b')return;if(e.hp<=0)killE(e)}
@@ -158,7 +158,7 @@ P.tx=cl(P.tx+kx*460*dt,24,FW-24);P.ty=cl(P.ty+ky*460*dt,70,FH-40);const ox=P.x;P
 P.inv-=dt;P.mc-=dt;P.ec-=dt;P.fc-=dt;if(P.odT>0){P.odT-=dt;if(P.odT<=0)P.od=0}if(P.od>=100&&P.odT<=0)od();
 if(P.fc<=0){const o=P.odT>0;P.fc=o?.085:.115;const an=WL[Math.min(5,(P.wl||1)+(o?1:0))],d=o?2:1;for(let i=0;i<an.length;i++){const a=an[i],xo=(i-(an.length-1)/2)*(o?5:8);PB.push({x:P.x+xo,y:P.y-26,vx:Math.sin(a)*760,vy:-Math.cos(a)*760,d:d,k:o?'pr_od':'pr_plasma',f:o?6:6,w:o?30:26})}if(R()<.4)snd(o?1700:1250,.09,'triangle',.02,.22)}
 if(!waveOn&&!boss){nxT-=dt;if(nxT<=0&&wi<SEC[SI].w.length)startWave()}
-if(waveOn){wt+=dt;while(queue.length&&queue[0].t<=wt){const q=queue.shift();mkE(q.tp,q.x,q.ty)}if(!queue.length&&!boss&&E.length===0&&wi<SEC[SI].w.length-1){waveOn=false;wi++;nxT=2.2;P.hp=Math.min(100,P.hp+6);wvClear()}}
+if(waveOn){wt+=dt;while(queue.length&&queue[0].t<=wt){const q=queue.shift();mkE(q.tp,q.x,q.ty)}if(!queue.length&&!boss&&E.length===0&&wi<SEC[SI].w.length-1){waveOn=false;wi++;nxT=2.2;P.hp=Math.min(100,P.hp+2);wvClear()}}
 haz(dt);
 if(boss&&boss.dead&&!boss.cl){boss.dt-=dt;if(boss.dt<=0){boss.cl=1;clear()}}
 for(const e of E){if(e.dead)continue;if(e.k==='b')bossAI(e,dt);else enemyAI(e,dt);
