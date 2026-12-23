@@ -116,7 +116,7 @@ if(f==='v'){const j=i%10,r=(i/10)|0,k=(j+1)>>1,sg=j%2?1:-1;return[fxs(240+sg*k*4
 function startWave(){const sec=SEC[SI],w=sec.w[wi];$b(w[0],w[1],sec.ac);waveOn=true;wt=0;queue=[];if(w.length<4){boss=mkBoss();E.push(boss);return}
 const n=w[3],fs=w[2];for(let i=0;i<n;i++){const f=fs[i%fs.length],p=form(f,Math.floor(i/fs.length)*0+i,n);let tp=w[4][(R()*w[4].length)|0];if(f==='sq'&&i===0)tp='s';queue.push({t:i*.38,tp:tp,x:p[0],ty:p[1]})}}
 function mkE(tp,bx,ty){const d=ET[tp],m=1+SI*.26,e={k:'e',tp:tp,x:bx,bx:bx,y:-50,ty:ty,hp:d.hp*m,mh:d.hp*m,w:d.w,sh:tp==='s'?10+SI*4:0,mx:0,st:0,t:0,ph:R()*TAU,amp:20+R()*30,cd:1+R()*2,fl:0};e.mx=e.sh;E.push(e)}
-function mkBoss(){const d=BOSS[SI%4],hp=Math.round(d.hp*(1+SI*.4)),b={k:'b',tp:'B',x:FW/2,bx:FW/2,y:-120,ty:130,hp:hp,mh:hp,w:d.w,sh:0,mx:0,st:0,t:0,ph:0,amp:Math.max(40,Math.min(150,(FW-d.w)/2-10)),cd:2,cd2:5,fl:0,spiral:0,tt:0};return b}
+function mkBoss(){const d=BOSS[SI%4],hp=Math.round(d.hp*(1+SI*.4)*2.5),b={k:'b',tp:'B',x:FW/2,bx:FW/2,y:-120,ty:130,hp:hp,mh:hp,w:d.w,sh:0,mx:0,st:0,t:0,ph:0,amp:Math.max(40,Math.min(150,(FW-d.w)/2-10)),cd:2,cd2:5,fl:0,spiral:0,tt:0};return b}
 function ebul(x,y,a,sp,dmg,k,f,dw){EB.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,dmg:dmg,k:k,f:f,dw:dw,g:0,a:a})}
 const aimA=(x,y)=>Math.atan2(P.y-y,P.x-x);
 function ring(x,y,n,sp,off,dmg){for(let i=0;i<n;i++)ebul(x,y,off+i/n*TAU,sp,dmg||8,'pr_en',3,16)}
