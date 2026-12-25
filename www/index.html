@@ -184,7 +184,6 @@ E=E.filter(e=>!e.dead);comboT-=dt;if(comboT<=0)combo=0;pmT-=dt;if(pmT<=0)pm=1;sh
 function draw(){X.setTransform(DPR,0,0,DPR,0,0);const sec=SEC[SI];X.fillStyle=sec.fog;X.fillRect(0,0,W,H);
 drawBG(SI,SI+1,SI%4===3?.55:.34);
 const g=X.createRadialGradient(W/2,H*.3,10,W/2,H*.3,Math.max(W,H)*.8);g.addColorStop(0,sec.ac+'22');g.addColorStop(1,'#00000000');X.fillStyle=g;X.fillRect(0,0,W,H);
-X.strokeStyle=sec.grid;X.globalAlpha=.08;X.lineWidth=1;X.beginPath();const gs=60*S,off2=(bgT*60*S)%gs;for(let y=-gs+off2;y<H;y+=gs){X.moveTo(0,y);X.lineTo(W,y)}for(let x=OX%gs;x<W;x+=gs){X.moveTo(x,0);X.lineTo(x,H)}X.stroke();X.globalAlpha=1;
 {const vg=X.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'#00000000');vg.addColorStop(1,'rgba(0,0,10,.45)');X.fillStyle=vg;X.fillRect(0,0,W,H)}
 X.save();X.translate(OX+(R()-.5)*shake*S,OY+(R()-.5)*shake*S);X.scale(S,S);
 X.fillStyle='#fff';for(const s of stars){s.y+=s.z*40*(1/60)*(SI+1)*.7;if(s.y>FH||s.x>FW){s.y=0;s.x=R()*FW}X.globalAlpha=.25+s.z*.3;X.fillRect(s.x,s.y,s.z*1.6,s.z*2.4+s.z*(SI+1))}X.globalAlpha=1;
